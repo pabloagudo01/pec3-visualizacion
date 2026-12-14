@@ -4,7 +4,7 @@ window.STORY_DATA = {
     "fuente": "Hotel booking demand (Antonio, Almeida y Nunes, 2019)",
     "filas": 119390,
     "columnas": 32,
-    "generado": "2026-12-14 12:27",
+    "generado": "2026-12-14 13:51",
     "nota": "Dos hoteles de Portugal (Lisboa y Algarve), reservas de 2015 a 2017."
   },
   "kpis": {
