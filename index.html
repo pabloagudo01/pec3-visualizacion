@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cancelación se decide antes de llegar · PEC 3</title>
+<meta name="description" content="Historia visual sobre las cancelaciones de reservas en dos hoteles de Portugal (2015–2017). PEC 3 de Visualización de datos.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="topbar">
+  <a class="topbar__title" href="#inicio">La cancelación se decide antes de llegar</a>
+  <div class="toggle" role="group" aria-label="Tratamiento de los datos">
+    <span class="toggle__label">Datos</span>
+    <button class="toggle__btn is-active" data-treatment="full" aria-pressed="true">Publicados <span>119.390</span></button>
+    <button class="toggle__btn" data-treatment="dedup" aria-pressed="false">Sin duplicados <span>87.396</span></button>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <p class="kicker">PEC 3 · Analítica visual y <em>storytelling</em></p>
+    <h1>La cancelación se decide<br><span class="accent">antes de llegar.</span></h1>
+    <p class="dek">Un análisis de <strong>119.390 reservas</strong> de dos hoteles de Portugal (2015–2017) muestra que el riesgo de cancelación no se reparte al azar: se concentra en un canal y crece con la antelación. La política de depósito, en cambio, no lo evita.</p>
+
+    <div class="hero__stats">
+      <div class="stat">
+        <span class="stat__num" data-kpi="tasa">37,0 %</span>
+        <span class="stat__label">de las reservas se cancelan</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-kpi="canceladas">44.224</span>
+        <span class="stat__label">reservas canceladas</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">2</span>
+        <span class="stat__label">hoteles: Lisboa y Algarve</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">3</span>
+        <span class="stat__label">años de reservas (2015–2017)</span>
+      </div>
+    </div>
+
+    <p class="hero__note" id="hero-note">Cifra calculada sobre las 119.390 filas publicadas. Al eliminar 31.994 duplicados exactos, la tasa baja al 27,5 %. La historia explica por qué esa diferencia importa.</p>
+
+    <a class="scroll-cue" href="#contexto" aria-label="Empezar: bajar al contexto">
+      <span>Empezar</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </a>
+  </section>
+
+  <!-- ================= CONTEXTO ================= -->
+  <section class="section" id="contexto">
+    <p class="act">01 · El punto de partida</p>
+    <div class="lead-grid">
+      <div>
+        <h2>Dos hoteles, tres años<br>y una pregunta incómoda</h2>
+      </div>
+      <div class="prose">
+        <p>El conjunto <em>Hotel booking demand</em> recoge reservas reales de un hotel urbano en Lisboa y un resort en el Algarve. Cada fila es una reserva: fechas, canal, tarifa, antelación, política de depósito y si finalmente se canceló.</p>
+        <p>La pregunta inicial era sencilla: <strong>¿quién cancela y por qué?</strong> La primera respuesta también lo era: el hotel urbano cancela más que el resort. Pero esa diferencia describe, no explica. Para entenderla hay que mirar cómo llega la reserva, con cuánta antelación y qué relación tiene el huésped con el hotel.</p>
+      </div>
+    </div>
+
+    <div class="hotel-compare" aria-label="Comparación de la tasa de cancelación entre los dos hoteles">
+      <div class="hotel-compare__item">
+        <div class="hotel-compare__head"><span>City Hotel · Lisboa</span><strong data-hotel-rate="City Hotel">41,7 %</strong></div>
+        <div class="hotel-compare__track"><span data-hotel-bar="City Hotel" style="width:41.7%"></span></div>
+        <p><span data-hotel-n="City Hotel">79.330</span> reservas · <span data-hotel-adr="City Hotel">105 €</span> de tarifa media</p>
+      </div>
+      <div class="hotel-compare__item">
+        <div class="hotel-compare__head"><span>Resort Hotel · Algarve</span><strong data-hotel-rate="Resort Hotel">27,8 %</strong></div>
+        <div class="hotel-compare__track"><span data-hotel-bar="Resort Hotel" style="width:27.8%"></span></div>
+        <p><span data-hotel-n="Resort Hotel">40.060</span> reservas · <span data-hotel-adr="Resort Hotel">95 €</span> de tarifa media</p>
+      </div>
+    </div>
+    <p class="source-line">Tasas sobre los datos publicados. El gráfico siguiente permite comparar con la muestra sin duplicados.</p>
+  </section>
+
+  <!-- ================= ACTO 1 · CANAL ================= -->
+  <section class="section section--chart" id="canal">
+    <p class="act">02 · El hallazgo que se cae</p>
+    <div class="section__head">
+      <h2>El canal pesa más<br>que la geografía</h2>
+      <div class="prose">
+        <p>Visto por canal, en los datos publicados los grupos parecen el problema: <strong>6 de cada 10 reservas de grupo se cancelan</strong>, frente a 1,5 de cada 10 reservas directas. Es la diferencia más grande de todo el conjunto.</p>
+        <p>Pero hay una trampa. Tres cuartas partes de las filas de grupo son <strong>duplicados exactos</strong>. Al eliminarlos, la tasa de grupo cae al 27 %. El titular se desinfla.</p>
+        <p>El canal de agencias online no sufre ese correctivo: su tasa apenas se mueve (36,7 % → 35,4 %) y, sin duplicados, concentra <strong>3 de cada 4 cancelaciones</strong>. Ese es el hallazgo que sobrevive.</p>
+      </div>
+    </div>
+
+    <figure class="figure" id="fig-segments">
+      <div class="figure__head">
+        <figcaption>Tasa de cancelación por canal de distribución</figcaption>
+        <div class="legend legend--note"><span class="dot dot--teal"></span> Online TA <span class="dot dot--accent"></span> Groups <span class="dot dot--muted"></span> resto</div>
+      </div>
+      <div class="chart" id="chart-segments" role="img" aria-label="Barras horizontales con la tasa de cancelación por canal de distribución"></div>
+      <p class="figure__note">Barras ordenadas por la tasa de la vista activa. Se excluye «Undefined» (2 reservas, 100 %). Pasa el cursor para ver reservas y cuota de cancelaciones.</p>
+    </figure>
+
+    <aside class="callout callout--warn">
+      <span class="callout__mark">!</span>
+      <p><strong>Un hallazgo que no resiste la comprobación.</strong> La ventaja de los grupos era, en buena parte, un artefacto de filas repetidas. No se convierte en la historia principal: si el resultado cambia al limpiar los datos, no es una base sólida para decidir.</p>
+    </aside>
+  </section>
+
+  <!-- ================= ACTO 2 · ANTELACIÓN ================= -->
+  <section class="section section--chart" id="antelacion">
+    <p class="act">03 · El reloj</p>
+    <div class="section__head">
+      <h2>Cuanto antes se reserva,<br>más fácil es perderla</h2>
+      <div class="prose">
+        <p>La antelación es el patrón más regular. Una reserva hecha para la semana siguiente se cancela en torno al <strong>9 %</strong> de las veces; una hecha con más de medio año de antelación, entre el <strong>40 % y el 55 %</strong>.</p>
+        <p>La relación se mantiene en los dos hoteles y en las dos versiones de los datos. No es un efecto de un segmento concreto: es una gradiente que atraviesa todo el negocio.</p>
+      </div>
+    </div>
+
+    <figure class="figure" id="fig-lead">
+      <div class="figure__head">
+        <figcaption>Tasa de cancelación según los días entre la reserva y la llegada</figcaption>
+        <div class="legend">
+          <span class="legend__item"><span class="dot dot--ink"></span> Total</span>
+          <span class="legend__item"><span class="dot dot--teal"></span> City Hotel</span>
+          <span class="legend__item"><span class="dot dot--accent"></span> Resort Hotel</span>
+        </div>
+      </div>
+      <div class="chart" id="chart-lead" role="img" aria-label="Líneas con la tasa de cancelación según la antelación, para el total y cada hotel"></div>
+      <p class="figure__note">Cada punto muestra la tasa del tramo; debajo, el número de reservas del tramo. El último intervalo agrupa más de 365 días.</p>
+    </figure>
+
+    <aside class="callout">
+      <span class="callout__mark">→</span>
+      <p><strong>La lectura operativa:</strong> el problema no es que la gente reserve con un año de antelación, sino que el hotel deja pasar un año sin reconfirmar. La antelación es el tiempo disponible para actuar, no la causa de la cancelación.</p>
+    </aside>
+  </section>
+
+  <!-- ================= ACTO 3 · CONCENTRACIÓN ================= -->
+  <section class="section section--chart" id="concentracion">
+    <p class="act">04 · La concentración</p>
+    <div class="section__head">
+      <h2>No cancelan todos:<br>cancela un canal</h2>
+      <div class="prose">
+        <p>Si se mira el volumen, el diagnóstico se afina. Las agencias online aportan la mayor parte de las reservas y también la mayor parte de las cancelaciones. En los datos publicados son el <strong>47 %</strong> de las reservas y el <strong>47 %</strong> de las cancelaciones; sin duplicados, el <strong>59 %</strong> de las reservas y el <strong>76 %</strong> de las cancelaciones.</p>
+        <p>El resto de canales se agrupa en la esquina de bajo volumen. La cancelación no es un rasgo difuso de la demanda: es un riesgo de cartera concentrado en un intermediario.</p>
+      </div>
+    </div>
+
+    <figure class="figure" id="fig-bubbles">
+      <div class="figure__head">
+        <figcaption>Volumen de reservas, tasa de cancelación y peso de cada canal</figcaption>
+        <div class="legend legend--note">El tamaño del círculo es el número de cancelaciones. Eje horizontal en escala logarítmica.</div>
+      </div>
+      <div class="chart" id="chart-bubbles" role="img" aria-label="Gráfico de burbujas con volumen de reservas, tasa de cancelación y cancelaciones por canal"></div>
+      <p class="figure__note">Cada burbuja es un canal. Pasa el cursor para ver reservas, cancelaciones y cuota sobre el total.</p>
+    </figure>
+  </section>
+
+  <!-- ================= ACTO 4 · PALANCA ================= -->
+  <section class="section section--chart" id="peticiones">
+    <p class="act">05 · La palanca</p>
+    <div class="section__head">
+      <h2>El contacto temprano<br>sí mueve la aguja</h2>
+      <div class="prose">
+        <p>Hay una variable que no es un canal ni una política: el número de <strong>solicitudes especiales</strong> que el huésped añade a la reserva. Quien no pide nada cancela el 47,7 % de las veces; quien pide una cosa, el 22,0 %. Sin duplicados, la brecha se estrecha (33,2 % → 22,4 %), pero se mantiene.</p>
+        <p>En las agencias online el patrón se repite: la tasa cae a la mitad en cuanto hay una petición (54,7 % → 27,6 % con los datos publicados; 52,9 % → 26,7 % sin duplicados). No prueba que pedir una cama extra evite una cancelación; probablemente ambas cosas expresan el mismo compromiso. Pero sí identifica una palanca barata: <strong>reconfirmar y dar motivos para interactuar</strong>.</p>
+      </div>
+    </div>
+
+    <figure class="figure" id="fig-requests">
+      <div class="figure__head">
+        <figcaption>Tasa de cancelación según el número de solicitudes especiales</figcaption>
+        <div class="legend legend--note">El tamaño del punto es el volumen de reservas del grupo.</div>
+      </div>
+      <div class="chart" id="chart-requests" role="img" aria-label="Gráfico de puntos con la tasa de cancelación según el número de solicitudes especiales"></div>
+      <p class="figure__note">Asociación observada, no relación causal. Las reservas con más de cinco peticiones se agrupan en «5+».</p>
+    </figure>
+  </section>
+
+  <!-- ================= ACTO 5 · MITO ================= -->
+  <section class="section section--chart" id="deposito">
+    <p class="act">06 · El falso culpable</p>
+    <div class="section__head">
+      <h2>El depósito no reembolsable<br>no protege</h2>
+      <div class="prose">
+        <p>La variable que parece más predictiva es también la menos creíble. Las reservas con depósito no reembolsable se cancelan el <strong>99,4 %</strong> de las veces en los datos publicados (94,7 % tras depurar). Ninguna política comercial produce eso: si el cliente pierde el dinero al cancelar, lo normal es que no cancele.</p>
+        <p>La explicación más plausible es de registro: muchas reservas cobradas o convertidas en <em>no-show</em> acaban marcadas como canceladas. La categoría «Refundable» solo tiene 162 casos y no permite comparar. <strong>No se puede construir una recomendación sobre esta variable.</strong></p>
+      </div>
+    </div>
+
+    <figure class="figure figure--myth" id="fig-deposit">
+      <div class="figure__head">
+        <figcaption>Tasa de cancelación según el tipo de depósito</figcaption>
+        <div class="legend legend--note">La barra rayada señala un valor no interpretable como efecto causal.</div>
+      </div>
+      <div class="chart" id="chart-deposit" role="img" aria-label="Barras con la tasa de cancelación según el tipo de depósito"></div>
+      <p class="figure__note" id="deposit-note">Depósito no reembolsable: 14.587 reservas, 14.494 canceladas.</p>
+    </figure>
+
+    <aside class="callout callout--warn">
+      <span class="callout__mark">!</span>
+      <p><strong>La lección metodológica.</strong> Una correlación casi perfecta puede ser una señal de que la variable está mal medida. Antes de convertirla en la protagonista de la historia, hay que preguntarse si el dato describe lo que parece describir.</p>
+    </aside>
+  </section>
+
+  <!-- ================= CONCLUSIÓN ================= -->
+  <section class="section section--dark" id="conclusion">
+    <p class="act">07 · Qué hacer con esto</p>
+    <h2>Tres decisiones que los datos<br>sí permiten sostener</h2>
+
+    <div class="actions">
+      <article class="action">
+        <span class="action__num">01</span>
+        <h3>Segmentar por canal y antelación</h3>
+        <p>Las reservas de agencia online con más de 90 días de antelación representan el <strong>34,9 %</strong> de todas las cancelaciones tras depurar duplicados (22,4 % con los datos publicados). Ahí es donde tiene sentido invertir esfuerzo de reconfirmación, no en el promedio global.</p>
+      </article>
+      <article class="action">
+        <span class="action__num">02</span>
+        <h3>Reconfirmar antes, no cobrar después</h3>
+        <p>La antelación es tiempo disponible. Un contacto a 30, 60 y 90 días —y un canal sencillo para añadir solicitudes— ataca el tramo donde el riesgo ya es alto. La asociación con las peticiones especiales sugiere que el vínculo importa, aunque no prueba causalidad.</p>
+      </article>
+      <article class="action">
+        <span class="action__num">03</span>
+        <h3>Auditar el registro antes de decidir</h3>
+        <p>El depósito no reembolsable no puede usarse como filtro con estos datos, y los duplicados de grupo distorsionan cualquier ranking. La primera decisión analítica es arreglar la medida; la segunda, decidir con la medida arreglada.</p>
+      </article>
+    </div>
+
+    <div class="limitations">
+      <h3>Lo que estos datos no permiten decir</h3>
+      <ul>
+        <li>No son una muestra representativa del sector: dos hoteles, un país, 2015–2017.</li>
+        <li>No hay ingresos, costes, overbooking ni competencia; no se puede medir el impacto económico de cancelar.</li>
+        <li>Los duplicados se concentran en grupos: eliminarlos puede infravalorar reservas de grupo legítimas. Por eso se muestran ambas versiones.</li>
+        <li>Las relaciones son observacionales. «Asociado a» no significa «causa de».</li>
+        <li>El 99,4 % del depósito no reembolsable es, con alta probabilidad, un artefacto de registro.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= EXPLORADOR ================= -->
+  <section class="section" id="explorar">
+    <p class="act">08 · Explora</p>
+    <div class="section__head">
+      <h2>Cruza canal<br>y antelación</h2>
+      <div class="prose">
+        <p>Selecciona un canal y un tramo de antelación para ver la tasa observada en esa combinación. El resultado usa el tratamiento de datos activo en la barra superior. Las combinaciones con menos de 30 reservas no se muestran.</p>
+      </div>
+    </div>
+
+    <div class="explorer">
+      <div class="explorer__controls">
+        <label>Canal
+          <select id="sel-segment"></select>
+        </label>
+        <label>Antelación
+          <select id="sel-lead"></select>
+        </label>
+      </div>
+      <div class="explorer__result" aria-live="polite">
+        <span class="explorer__rate" id="explorer-rate">—</span>
+        <span class="explorer__label">tasa de cancelación observada</span>
+        <div class="explorer__track"><span id="explorer-bar"></span></div>
+        <p id="explorer-detail">—</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MÉTODO ================= -->
+  <section class="section method" id="metodo">
+    <p class="act">Método y trazabilidad</p>
+    <div class="method__grid">
+      <div>
+        <h2>Cómo se ha hecho</h2>
+        <p class="prose">El análisis se desarrolla en R (tidyverse) y la visualización en HTML, CSS y D3.js. No hay datos simulados: todas las cifras salen del CSV original y se recalculan con los scripts del proyecto.</p>
+        <ul class="method__list">
+          <li><strong>Fuente:</strong> Hotel booking demand, Antonio, Almeida y Nunes (2019), dos hoteles de Portugal, 2015–2017.</li>
+          <li><strong>Limpieza:</strong> 31.994 duplicados exactos; 488 países sin informar; 4 edades de niños sin informar; 1.960 tarifas ≤ 0; 180 reservas sin huéspedes. No se imputan valores.</li>
+          <li><strong>Sensibilidad:</strong> todas las conclusiones se comparan con y sin duplicados. La historia solo usa los patrones que se mantienen.</li>
+          <li><strong>Exclusiones:</strong> «Undefined» (2 reservas) fuera de los gráficos por canal; celdas con n &lt; 30 fuera del explorador.</li>
+          <li><strong>Reproducibilidad:</strong> <code>Rscript scripts/03_export_story_data.R</code> regenera los agregados; el notebook <code>hotel_bookings.Rmd</code> documenta la exploración.</li>
+        </ul>
+      </div>
+      <div class="method__aside">
+        <h3>Ficha</h3>
+        <dl>
+          <dt>Autora / autor</dt><dd>Pablo Agudo Moreno</dd>
+          <dt>Asignatura</dt><dd>Visualización de datos · UOC</dd>
+          <dt>Actividad</dt><dd>PEC 3 · Analítica visual y storytelling</dd>
+          <dt>Herramientas</dt><dd>R, RStudio, D3.js, HTML/CSS</dd>
+          <dt>Fecha</dt><dd>Diciembre de 2026</dd>
+        </dl>
+        <a class="button" href="assets/memoria.pdf">Leer la memoria (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Datos: <em>Hotel booking demand</em> (Antonio, Almeida y Nunes, 2019). Visualización elaborada para la PEC 3 de Visualización de datos (UOC).</p>
+    <p><a href="#inicio">Volver al inicio ↑</a></p>
+  </footer>
+
+</main>
+
+<div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+
+<script src="assets/d3.v7.min.js"></script>
+<script src="data/story_data.js"></script>
+<script src="assets/charts.js"></script>
+</body>
+</html>
